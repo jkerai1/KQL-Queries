@@ -6,7 +6,7 @@ let NetAPIIPs = externaldata(RemoteIP: string)[@"https://netapi.com/api2/netapi-
 let NetAPIDomains = externaldata(Domain: string)[@"https://netapi.com/api2/netapi-compromised-domains-short.txt"] with (format="txt")
 | where Domain !startswith "#" and isnotempty(Domain);
 DeviceNetworkEvents
-| where Timestamp > ago(30d)
+| where Timestamp > ago(30d) // for Advanced Hunting/ISOC). Use TimeGenerated for Pure Sentinel Tables.
 | extend Domain = tolower(RemoteUrl)
 | extend Parent = strcat_array(array_slice(split(Domain, "."), -2, -1), ".")
 | where RemoteIP in (NetAPIIPs) or Domain in (NetAPIDomains) or Parent in (NetAPIDomains)

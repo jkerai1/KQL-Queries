@@ -7,8 +7,10 @@ let Adult4 = externaldata(type: string)[@"https://raw.githubusercontent.com/colu
 let Adult5 = externaldata(type: string)[@"https://raw.githubusercontent.com/columndeeply/hosts/main/hosts04"] with (format="csv", ignoreFirstRecord=False);
 let Adult6 = externaldata(type: string)[@"https://raw.githubusercontent.com/Bon-Appetit/porn-domains/master/block.txt"] with (format="csv", ignoreFirstRecord=False);
 let Adult7 = externaldata(type: string)[@"https://gist.githubusercontent.com/sibaram-sahu/5248d7600a24284f580219b29d178c49/raw/b35fdaf7a8685b536da0022102e125df70c50eb1/pornsite-list.txt"] with (format="csv", ignoreFirstRecord=False);
-let AdultDomains =Adult7
-//| union Adult0, Adult1,Adult2,Adult3,Adult4,Adult5,Adult6 //Substitute in Lists as lists are too large to include all in one query
+let Adult8 = externaldata(type: string)[@"https://netapi.com/api2/netapi-adult-strict.txt"] with (format="txt") //NetAPI adult list, about 81,000 domains, updated daily, CC BY 4.0: https://netapi.com/list-of-adult-websites/
+| where type !startswith "#" and isnotempty(type);
+let AdultDomains =Adult8
+//| union Adult0, Adult1,Adult2,Adult3,Adult4,Adult5,Adult6,Adult7 //Substitute in Lists as lists are too large to include all in one query
 | extend RemoteUrl = replace_string(replace_string(replace_string(replace_string(replace_string(replace_string(replace_string(replace_string(type, "127.0.0.1 ",""),"0.0.0.0    ",""),"    127.0.0.1	      ",""),"	  127.0.0.1       ",""),"https://",""),"http://",""),"www.","")," ","")
 | where RemoteUrl <> "	"
 | where RemoteUrl <> "	"
